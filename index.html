@@ -8,6 +8,9 @@
 <meta property="og:title" content="Bright Logic 沛亮智能｜光，是空間的第二次設計">
 <meta property="og:description" content="同步多色溫、獨家專利調光，把光的明暗、色溫與層次控到極致。">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://kaihsucom-ship-it.github.io/brightlogic-v4/">
+<meta property="og:image" content="https://kaihsucom-ship-it.github.io/brightlogic-v4/assets/img/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
@@ -132,11 +135,24 @@
         <span class="k-val"><b id="kval">3000</b>K</span>
         <span class="k-name" id="kname">暖白 · 餐敘</span>
       </div>
+      <div class="stage-meter" aria-hidden="true">
+        <div class="meter"><span>亮度</span><i><b id="m-bright"></b></i><u id="v-bright">80%</u></div>
+        <div class="meter"><span>窗簾</span><i><b id="m-curtain"></b></i><u id="v-curtain">全開</u></div>
+      </div>
     </div>
     <div class="slider-wrap">
       <span class="k-end">2700K</span>
       <input id="kelvin-range" type="range" min="2700" max="6500" step="100" value="3000" aria-label="色溫調整">
       <span class="k-end">6500K</span>
+    </div>
+    <div class="scenes" id="scenes">
+      <p class="sc-h">情境模式 — 一鍵切換整屋的光</p>
+      <div class="sc-row">
+        <button data-scene="home" class="on"><b>回家</b><span>3000K · 窗簾開</span></button>
+        <button data-scene="dinner"><b>用餐</b><span>2700K · 重點照明</span></button>
+        <button data-scene="movie"><b>觀影</b><span>2700K · 調暗 30%</span></button>
+        <button data-scene="sleep"><b>睡眠</b><span>2700K · 調暗 15%</span></button>
+      </div>
     </div>
     <div class="k-ticks">
       <button data-k="2700">2700K 燭光</button>

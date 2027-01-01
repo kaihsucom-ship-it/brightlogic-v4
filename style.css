@@ -205,3 +205,25 @@ html.ready .hero h1 .line i{transform:translateY(0)}
 
 /* ---- systems rows index ---- */
 .row-t .num{display:inline-block}
+
+/* ---- scenes ---- */
+.scenes{padding:clamp(2.4rem,5vw,3.4rem) var(--pad) 0}
+.sc-h{font-size:.72rem;letter-spacing:.28em;color:#d7a260;margin-bottom:1rem}
+.sc-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+.sc-row button{text-align:left;background:transparent;border:1px solid rgba(255,255,255,.18);color:#f2ecdf;padding:1rem 1.1rem;cursor:pointer;font-family:var(--sans);transition:all .35s}
+.sc-row button b{display:block;font-family:var(--serif);font-size:1.05rem;font-weight:600;letter-spacing:.1em;margin-bottom:.25rem}
+.sc-row button span{font-size:.68rem;letter-spacing:.1em;color:rgba(242,236,223,.55)}
+.sc-row button:hover{border-color:rgba(255,255,255,.5)}
+.sc-row button.on{background:#f2ecdf;color:#14150f;border-color:#f2ecdf}
+.sc-row button.on span{color:#5c5648}
+.stage-meter{position:absolute;right:1.6rem;bottom:1.4rem;z-index:2;display:flex;flex-direction:column;gap:.7rem;min-width:190px}
+.meter{display:grid;grid-template-columns:2.8rem 1fr 2.6rem;align-items:center;gap:.6rem;font-size:.7rem;letter-spacing:.14em;color:rgba(255,255,255,.8)}
+.meter i{display:block;height:2px;background:rgba(255,255,255,.25);position:relative}
+.meter i b{position:absolute;left:0;top:-1px;height:4px;width:60%;background:#ffd8a3;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.meter u{text-decoration:none;text-align:right;font-size:.72rem;color:#fff}
+.stage img{transition:filter .7s}
+@media(max-width:860px){
+  .sc-row{grid-template-columns:1fr 1fr}
+  .stage-meter{position:static;padding:0 var(--pad);margin-top:1rem;flex-direction:row;gap:1.4rem;min-width:0}
+  .meter{grid-template-columns:2.4rem 1fr 2.4rem}
+}

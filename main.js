@@ -56,16 +56,45 @@
   function nearest(k) {
     return names.reduce(function (a, b) { return Math.abs(b[0] - k) < Math.abs(a[0] - k) ? b : a; })[1];
   }
+  var dimLevel = 1;
   function applyKelvin(k) {
     var rgb = kelvinToRgb(k);
     tint.style.background = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',.55)';
     // 依色溫覆蓋白平衡，讓畫面真的偏暖或偏冷
-    stageImg.style.filter = 'sepia(' + (k < 3600 ? 0.35 : k < 4600 ? 0.15 : 0) + ') brightness(' + (0.9 + (k - 2700) / 3800 * 0.18) + ')';
+    stageImg.style.filter = 'sepia(' + (k < 3600 ? 0.35 : k < 4600 ? 0.15 : 0) + ') brightness(' + ((0.9 + (k - 2700) / 3800 * 0.18) * dimLevel).toFixed(2) + ')';
     kval.textContent = k;
     kname.textContent = nearest(k);
     ticks.forEach(function (b) { b.classList.toggle('on', Number(b.dataset.k) === Number(k)); });
     if (typeof curKelvin !== 'undefined') { curKelvin = k; }
   }
+
+  /* ---- 情境模式 ---- */
+  var scenes = {
+    home:   { k: 3000, bright: 0.85, curtain: '全開', txt: '回家模式：門一開，燈亮、窗簾拉開' },
+    dinner: { k: 2700, bright: 0.7,  curtain: '半開', txt: '用餐模式：2700K 暖光，只留餐桌上方的重點光' },
+    movie:  { k: 2700, bright: 0.3,  curtain: '全關', txt: '觀影模式：亮度降到 30%，光只留在腳邊' },
+    sleep:  { k: 2700, bright: 0.15, curtain: '全關', txt: '睡眠模式：亮度 15%，讓身體開始想睡' }
+  };
+  var scBtns = Array.prototype.slice.call(document.querySelectorAll('.sc-row button'));
+  var vBright = document.getElementById('v-bright');
+  var mBright = document.getElementById('m-bright');
+  var vCurtain = document.getElementById('v-curtain');
+  var mCurtain = document.getElementById('m-curtain');
+  var curtainW = { '全開': 100, '半開': 50, '全關': 6 };
+  function setScene(key) {
+    var s = scenes[key]; if (!s) return;
+    dimLevel = s.bright;
+    range.value = s.k;
+    applyKelvin(s.k);
+    if (vBright) vBright.textContent = Math.round(s.bright * 100) + '%';
+    if (mBright) mBright.style.width = Math.round(s.bright * 100) + '%';
+    if (vCurtain) vCurtain.textContent = s.curtain;
+    if (mCurtain) mCurtain.style.width = curtainW[s.curtain] + '%';
+    scBtns.forEach(function (b) { b.classList.toggle('on', b.dataset.scene === key); });
+  }
+  scBtns.forEach(function (b) { b.addEventListener('click', function () { setScene(b.dataset.scene); }); });
+  if (range) range.addEventListener('input', function () { scBtns.forEach(function (b) { b.classList.remove('on'); }); });
+  setScene('home');
   range.addEventListener('input', function () { applyKelvin(Number(range.value)); });
   ticks.forEach(function (b) {
     b.addEventListener('click', function () {
