@@ -64,6 +64,7 @@
     kval.textContent = k;
     kname.textContent = nearest(k);
     ticks.forEach(function (b) { b.classList.toggle('on', Number(b.dataset.k) === Number(k)); });
+    if (typeof curKelvin !== 'undefined') { curKelvin = k; }
   }
   range.addEventListener('input', function () { applyKelvin(Number(range.value)); });
   ticks.forEach(function (b) {
@@ -73,6 +74,78 @@
     });
   });
   applyKelvin(Number(range.value));
+
+
+  /* ---- loader + hero reveal ---- */
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      var l = document.getElementById('loader');
+      if (l) l.classList.add('out');
+      document.documentElement.classList.add('ready');
+    }, 650);
+  });
+  setTimeout(function () {
+    var l = document.getElementById('loader');
+    if (l) l.classList.add('out');
+    document.documentElement.classList.add('ready');
+  }, 2600);
+
+  /* ---- cursor light（跟著滑鼠走的暖光） ---- */
+  var cl = document.getElementById('clight');
+  var tx = window.innerWidth / 2, ty = window.innerHeight / 2, cx = tx, cy = ty;
+  var curKelvin = 3000;
+  window.addEventListener('pointermove', function (e) { tx = e.clientX; ty = e.clientY; }, { passive: true });
+  function rgbOf(k) { return kelvinToRgb(k); }
+  function loop() {
+    cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12;
+    if (cl) {
+      cl.style.transform = 'translate(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px)';
+      var r = rgbOf(curKelvin), a = (0.30 + (6500 - curKelvin) / 3800 * 0.32).toFixed(2);
+      cl.style.background = 'radial-gradient(circle,rgba(' + r[0] + ',' + r[1] + ',' + r[2] + ',' + a + '),rgba(' + r[0] + ',' + r[1] + ',' + r[2] + ',0) 62%)';
+    }
+    requestAnimationFrame(loop);
+  }
+  loop();
+
+  /* ---- 宣言文字逐字點亮（隨捲動） ---- */
+  var stH = document.querySelector('.st-h');
+  if (stH) {
+    var walk = function (node) {
+      if (node.nodeType === 3) {
+        var frag = document.createDocumentFragment();
+        node.textContent.split('').forEach(function (ch) {
+          var s = document.createElement('span'); s.className = 'ch'; s.textContent = ch; frag.appendChild(s);
+        });
+        node.parentNode.replaceChild(frag, node);
+      } else if (node.nodeType === 1) {
+        Array.prototype.slice.call(node.childNodes).forEach(walk);
+      }
+    };
+    walk(stH);
+    var chars = Array.prototype.slice.call(stH.querySelectorAll('.ch'));
+    var scrub = function () {
+      var r = stH.getBoundingClientRect();
+      var vh = window.innerHeight;
+      var p = (vh * 0.85 - r.top) / (r.height + vh * 0.45);
+      p = Math.max(0, Math.min(1, p));
+      var n = Math.round(p * chars.length);
+      chars.forEach(function (c, i) { c.classList.toggle('on', i < n); });
+    };
+    window.addEventListener('scroll', scrub, { passive: true });
+    scrub();
+  }
+
+  /* ---- hero 圖片視差 ---- */
+  var heroImg = document.querySelector('.hero-img img');
+  var hero = document.getElementById('hero');
+  if (heroImg && hero) {
+    var px = function () {
+      if (window.innerWidth < 860) { heroImg.style.transform = ''; return; }
+      var y = window.scrollY;
+      heroImg.style.transform = 'scale(1.08) translateY(' + (y * 0.14).toFixed(1) + 'px)';
+    };
+    window.addEventListener('scroll', px, { passive: true });
+  }
 
   /* ---- form ---- */
   var f = document.getElementById('cf'), msg = document.getElementById('fmsg');
