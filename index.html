@@ -14,7 +14,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/hero.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2314150f'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23d7a260'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23d7a260' stroke-width='1.5' opacity='.45'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"沛亮智能 Bright Logic","description":"智能燈光、智能家居、戶外照明整合規劃。同步多色溫、獨家專利調光。","telephone":"+886-4-2471-7580","address":{"@type":"PostalAddress","streetAddress":"文心南路282號","addressLocality":"南屯區","addressRegion":"台中市","addressCountry":"TW"},"openingHours":"Mo-Fr 09:00-18:00","url":"https://kaihsucom-ship-it.github.io/brightlogic-v4/","image":"https://kaihsucom-ship-it.github.io/brightlogic-v4/assets/img/hero.jpg"}
+</script>
+<noscript><style>.rv{opacity:1;transform:none}.hero h1 .line i{transform:none}</style></noscript>
 </head>
 <body>
 
@@ -31,6 +37,7 @@
     <a href="#systems">系統</a>
     <a href="#kelvin">光溫</a>
     <a href="#work">實績</a>
+    <a href="#process">流程</a>
     <a href="#contact">聯絡</a>
   </nav>
   <a class="top-cta" href="#contact">與我們聯絡</a>
@@ -178,10 +185,42 @@
     <p class="also">其他合作｜台北市政府・台中李方艾美酒店・國立海洋生物博物館・逢甲大學</p>
   </section>
 
+  <!-- PROCESS -->
+  <section class="process" id="process">
+    <p class="idx">05 — 服務流程</p>
+    <h2 class="sec-h">從第一次見面，<br>到最後一盞燈亮起。</h2>
+    <ol class="steps">
+      <li>
+        <span class="step-n">01</span>
+        <h3>現場試光</h3>
+        <p class="step-en">SEE THE LIGHT</p>
+        <p>帶著燈具到您的空間，用現場的光線說服您。看得見、摸得到，再談下一步。</p>
+      </li>
+      <li>
+        <span class="step-n">02</span>
+        <h3>光環境規劃</h3>
+        <p class="step-en">LIGHTING PLAN</p>
+        <p>依平面圖與生活習慣配置迴路、色溫與情境，讓每一顆燈都有理由存在。</p>
+      </li>
+      <li>
+        <span class="step-n">03</span>
+        <h3>系統安裝</h3>
+        <p class="step-en">INSTALLATION</p>
+        <p>配合裝潢進度進場，燈光、窗簾、家電一次整合，線路收得乾淨不留痕跡。</p>
+      </li>
+      <li>
+        <span class="step-n">04</span>
+        <h3>調校與售後</h3>
+        <p class="step-en">TUNING &amp; CARE</p>
+        <p>完工後逐盞調光、寫入情境；日後維修、擴充或重新設定，我們都在。</p>
+      </li>
+    </ol>
+  </section>
+
   <!-- CONTACT -->
   <section class="contact" id="contact">
     <div class="ct-l">
-      <p class="idx">05 — 聯絡</p>
+      <p class="idx">06 — 聯絡</p>
       <h2 class="sec-h">把你的空間，<br>交給一場好光。</h2>
       <p class="k-note">留下需求，我們會在上班時間與您聯絡，<br>安排現場評估與試光。</p>
       <dl>
@@ -203,6 +242,19 @@
   </section>
 
 </main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="作品大圖" aria-hidden="true">
+  <button class="lb-x" id="lb-x" aria-label="關閉">×</button>
+  <figure>
+    <img id="lb-img" alt="">
+    <figcaption id="lb-cap"></figcaption>
+  </figure>
+</div>
+
+<div class="mbar">
+  <a class="mb-tel" href="tel:+886424717580">撥打電話</a>
+  <a class="mb-cta" href="#contact">預約試光</a>
+</div>
 
 <footer class="foot">
   <span class="f-brand">BRIGHT LOGIC<em>沛亮智能</em></span>

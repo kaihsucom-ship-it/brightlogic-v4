@@ -10,7 +10,7 @@
   window.addEventListener('scroll', onScroll, { passive: true });
 
   /* ---- reveal ---- */
-  var els = document.querySelectorAll('.statement > *, .systems .idx, .systems .sec-h, .row, .kelvin-head, .stage, .slider-wrap, .k-ticks, .work .idx, .work .sec-h, .grid figure, .also, .contact > *');
+  var els = document.querySelectorAll('.statement > *, .systems .idx, .systems .sec-h, .row, .kelvin-head, .stage, .slider-wrap, .k-ticks, .work .idx, .work .sec-h, .grid figure, .also, .process > *, .steps li, .contact > *');
   els.forEach(function (el) { el.classList.add('rv'); });
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
@@ -185,6 +185,31 @@
     msg.textContent = '已收到，' + n + ' 您好。我們會在上班時間與您聯絡。';
     f.reset();
   });
+
+  /* ---- lightbox ---- */
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
+  var lbX = document.getElementById('lb-x');
+  function openLb(fig) {
+    var im = fig.querySelector('img'); if (!im) return;
+    lbImg.src = im.currentSrc || im.src; lbImg.alt = im.alt || '';
+    var cap = fig.querySelector('figcaption');
+    lbCap.textContent = cap ? cap.textContent.replace(/\s+/g, ' ').trim() : '';
+    lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    lbX.focus();
+  }
+  function closeLb() {
+    lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.grid figure'), function (fig) {
+    fig.addEventListener('click', function () { openLb(fig); });
+  });
+  if (lb) {
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+    lbX.addEventListener('click', closeLb);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
+  }
 
   var y = document.getElementById('y');
   if (y) y.textContent = new Date().getFullYear();

@@ -227,3 +227,38 @@ html.ready .hero h1 .line i{transform:translateY(0)}
   .stage-meter{position:static;padding:0 var(--pad);margin-top:1rem;flex-direction:row;gap:1.4rem;min-width:0}
   .meter{grid-template-columns:2.4rem 1fr 2.4rem}
 }
+
+
+/* ---- process ---- */
+.process{padding:clamp(5rem,11vw,9rem) var(--pad);background:var(--paper-2)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1rem,2.4vw,2.4rem);counter-reset:st;margin-top:.5rem}
+.steps li{position:relative;padding-top:1.8rem;border-top:1px solid var(--line)}
+.steps li::before{content:"";position:absolute;top:-1px;left:0;width:2.6rem;height:1px;background:var(--amber);transition:width .5s}
+.steps li:hover::before{width:100%}
+.step-n{font-family:var(--serif);font-size:.8rem;letter-spacing:.16em;color:var(--amber)}
+.steps h3{font-size:clamp(1.25rem,1.8vw,1.55rem);margin:.55rem 0 .15rem}
+.step-en{font-size:.64rem;letter-spacing:.26em;color:var(--muted);margin-bottom:.9rem}
+.steps li p:last-child{font-size:.9rem;color:var(--ink-soft);line-height:1.95}
+@media(max-width:1024px){.steps{grid-template-columns:1fr 1fr;row-gap:2.4rem}}
+
+/* ---- lightbox ---- */
+.lb{position:fixed;inset:0;z-index:180;background:rgba(12,13,11,.94);display:flex;align-items:center;justify-content:center;padding:clamp(1rem,4vw,3.5rem);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.lb.open{opacity:1;visibility:visible}
+.lb figure{max-width:min(1180px,92vw);max-height:88svh;display:flex;flex-direction:column}
+.lb img{width:auto;height:auto;max-width:100%;max-height:78svh;object-fit:contain;background:transparent;transform:scale(.97);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.lb.open img{transform:scale(1)}
+.lb figcaption{font-family:var(--serif);color:#f2ecdf;font-size:.9rem;letter-spacing:.06em;padding-top:1rem;text-align:center}
+.lb-x{position:absolute;top:1.2rem;right:1.6rem;background:none;border:1px solid rgba(242,236,223,.35);color:#f2ecdf;width:42px;height:42px;border-radius:50%;font-size:1.3rem;line-height:1;cursor:pointer;transition:background .3s,color .3s}
+.lb-x:hover{background:#f2ecdf;color:#14150f}
+.grid figure img{cursor:zoom-in}
+
+/* ---- mobile sticky bar ---- */
+.mbar{display:none}
+@media(max-width:860px){
+  .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(20,21,15,.94);backdrop-filter:blur(8px);border-top:1px solid rgba(255,255,255,.12)}
+  .mbar a{padding:.95rem 0;text-align:center;font-size:.82rem;letter-spacing:.18em}
+  .mb-tel{color:#f2ecdf;border-right:1px solid rgba(255,255,255,.14)}
+  .mb-cta{color:#14150f;background:#d7a260}
+  .foot{padding-bottom:5.4rem}
+  /* footer 最下方補空間，避免被 bar 蓋住 */
+}
